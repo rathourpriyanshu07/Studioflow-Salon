@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="180" height="36" viewBox="0 0 180 36">
+  <rect x="0" y="8" width="5" height="22" fill="#e85b3f"/>
+  <text x="10" y="28" fill="#e85b3f" font-family="Georgia, 'Times New Roman', serif" font-size="26" font-weight="700" letter-spacing="-1.2">studioflow</text>
+  <circle cx="174" cy="27" r="3" fill="#e85b3f"/>
+</svg>
