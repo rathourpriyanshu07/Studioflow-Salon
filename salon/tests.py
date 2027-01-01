@@ -18,7 +18,7 @@ class PublicWebsiteTests(TestCase):
                 self.assertContains(response, "/static/css/style.css")
         home = self.client.get(reverse("home"))
         self.assertContains(home, "slider_active")
-        self.assertContains(home, 'body class="home-page"')
+        self.assertContains(home, ".slider_area,.bradcam_area")
 
     def test_shared_footer_has_contact_details_and_working_page_links(self):
         response = self.client.get(reverse("home"))
