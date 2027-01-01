@@ -18,6 +18,12 @@ class PublicWebsiteTests(TestCase):
                 self.assertContains(response, "/static/css/style.css")
         self.assertContains(self.client.get(reverse("home")), "slider_active")
 
+    def test_services_page_has_no_duplicate_contact_appointment_section(self):
+        response = self.client.get(reverse("service"))
+        self.assertEqual(response.status_code, 200)
+        self.assertNotContains(response, "Make an Appointment")
+        self.assertNotContains(response, "Visit our studio at")
+        self.assertContains(response, 'href="/appointments/new/"')
     def test_guest_navigation_offers_login_and_registration(self):
         response = self.client.get(reverse("home"))
         self.assertContains(response, reverse("login"))
