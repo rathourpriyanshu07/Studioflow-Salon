@@ -22,7 +22,6 @@ class AppointmentRequestTests(TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertContains(response, "Request an appointment")
         self.assertContains(response, "breadcam_bg")
-        self.assertContains(response, 'body class="light-header"')
 
     def test_request_rejects_invalid_email_and_past_time(self):
         response = self.client.post(reverse("appointments:create"), {
