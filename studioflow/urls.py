@@ -9,7 +9,7 @@ urlpatterns = [
     path("admin/", admin.site.urls),
     path("accounts/", include("accounts.urls")),
     path("services/", include("services.urls")),
-    path("staff/", include("staff.urls")),
+    path("team/", include("staff.urls")),
     path("appointments/", include("appointments.urls")),
     path("customers/", include("customers.urls")),
     path("login/", auth_views.LoginView.as_view(template_name="salon/login.html"), name="login"),

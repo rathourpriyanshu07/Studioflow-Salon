@@ -6,7 +6,7 @@ from django.urls import reverse
 
 @override_settings(EMAIL_BACKEND="django.core.mail.backends.locmem.EmailBackend")
 class PublicWebsiteTests(TestCase):
-    def test_public_pages_render_from_shared_layout(self):
+    def test_public_pages_keep_original_design_and_use_shared_layout(self):
         pages = ["home", "about", "service", "staff", "contact"]
         for page_name in pages:
             with self.subTest(page=page_name):
@@ -15,18 +15,19 @@ class PublicWebsiteTests(TestCase):
                 self.assertContains(response, "<header", html=False)
                 self.assertContains(response, "StudioFlow")
                 self.assertContains(response, 'name="viewport"', html=False)
-                self.assertContains(response, "@media (max-width:760px)", html=False)
+                self.assertContains(response, "/static/css/style.css")
+        self.assertContains(self.client.get(reverse("home")), "slider_active")
 
     def test_guest_navigation_offers_login_and_registration(self):
         response = self.client.get(reverse("home"))
-        self.assertContains(response, reverse("accounts:login"))
-        self.assertContains(response, reverse("accounts:register"))
+        self.assertContains(response, reverse("login"))
+        self.assertContains(response, reverse("register"))
 
-    def test_signed_in_navigation_offers_account_and_logout(self):
+    def test_signed_in_navigation_offers_appointments_and_logout(self):
         user = get_user_model().objects.create_user(username="nav-user", password="safe-test-password")
         self.client.force_login(user)
         response = self.client.get(reverse("home"))
-        self.assertContains(response, reverse("customers:profile"))
+        self.assertContains(response, reverse("appointments:list"))
         self.assertContains(response, reverse("accounts:logout"))
         logout_response = self.client.post(reverse("accounts:logout"))
         self.assertRedirects(logout_response, reverse("home"))
