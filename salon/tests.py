@@ -18,6 +18,13 @@ class PublicWebsiteTests(TestCase):
                 self.assertContains(response, "/static/css/style.css")
         self.assertContains(self.client.get(reverse("home")), "slider_active")
 
+    def test_shared_footer_has_contact_details_and_working_page_links(self):
+        response = self.client.get(reverse("home"))
+        self.assertContains(response, "studioflow@gmail.com")
+        self.assertContains(response, "Ahmedabad, Gujarat, India")
+        self.assertContains(response, reverse("about"))
+        self.assertContains(response, reverse("service"))
+        self.assertContains(response, reverse("appointments:create"))
     def test_information_pages_have_no_duplicate_contact_appointment_section(self):
         for page_name in ("service", "staff", "about"):
             with self.subTest(page=page_name):

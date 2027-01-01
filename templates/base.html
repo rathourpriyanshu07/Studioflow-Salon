@@ -102,11 +102,12 @@
                     <div class="col-xl-5 col-md-6 col-lg-5 ">
                         <div class="footer_widget">
                             <div class="footer_logo">
-                                <a href="#">
+                                <a href="/">
                                     <img src="{% static "img/logo.svg" %}" alt="">
                                 </a>
                             </div>
                             <p class="address_text">Experience exceptional salon services with professional care and attention to every detail. We are dedicated to enhancing your style, boosting your confidence, and making every visit relaxing and memorable.</p>
+                            <p class="footer_contact"><a href="mailto:studioflow@gmail.com">studioflow@gmail.com</a><br>Ahmedabad, Gujarat, India<br>Monday - Friday: 09.00 - 23.00<br>Sunday: 09.00 - 16.00</p>
                             <div class="socail_links">
                                 <ul>
                                     <li>
@@ -140,8 +141,8 @@
                                 Information
                             </h3>
                             <ul class="links">
-                                <li><a href="#">About</a></li>
-                                <li><a href="#">Services</a></li>
+                                <li><a href="{% url 'about' %}">About</a></li>
+                                <li><a href="{% url 'service' %}">Services</a></li>
                             </ul>
                         </div>
                     </div>
@@ -151,9 +152,9 @@
                                 Services
                             </h3>
                             <ul class="links">
-                                <li><a href="#">Smooth Shave </a></li>
-                                <li><a href="#">Beard Trimming</a></li>
-                                <li><a href="#"> Haircut Styles</a></li>
+                                <li><a href="/services/">Smooth Shave</a></li>
+                                <li><a href="/services/">Beard Trimming</a></li>
+                                <li><a href="/services/">Haircut Styles</a></li>
                             </ul>
                         </div>
                     </div>

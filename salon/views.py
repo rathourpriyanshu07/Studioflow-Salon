@@ -14,11 +14,17 @@ def home(request):
     return render(request, "salon/index.html", {"services": services})
 
 
-def page(request, page_name):
-    context = {}
-    if page_name == "service":
-        context["services"] = Service.objects.filter(is_active=True)
-    return render(request, f"salon/{page_name}.html", context)
+def about(request):
+    return render(request, "salon/about.html")
+
+
+def services_overview(request):
+    services = Service.objects.filter(is_active=True)
+    return render(request, "salon/service.html", {"services": services})
+
+
+def staff_intro(request):
+    return render(request, "salon/staff.html")
 
 
 @require_http_methods(["GET", "POST"])
