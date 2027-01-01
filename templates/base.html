@@ -35,9 +35,11 @@
       @media (max-width: 760px) { .card-grid { grid-template-columns: 1fr; } .contact-grid,.split { grid-template-columns: 1fr; } }
       .header-area .main-header-area .book_room .book_btn { transform: translateY(8px); }
       @media (min-width: 992px) { .header-area .main-header-area .menu_wrap { display: block !important; } }
+      body.light-header .header-area .main-header-area .main-menu ul li > a { color: #24201e; }
+      body.light-header .header-area .main-header-area .main-menu ul li > a:hover { color: #e85b3f; }
     </style>    {% block extra_head %}{% endblock %}
 </head>
-<body>
+<body class="{% block body_class %}{% endblock %}">
 <!-- header-start -->
     <header>
         <div class="header-area ">
