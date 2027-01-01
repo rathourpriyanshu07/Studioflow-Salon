@@ -37,6 +37,7 @@ class PublicWebsiteTests(TestCase):
             "name": "Visitor", "email": "not-an-email", "subject": "Question", "message": "Hello",
         })
         self.assertEqual(response.status_code, 200)
+        self.assertNotContains(response, 'value="None"')
         self.assertContains(response, "Enter a valid email address")
         self.assertEqual(len(mail.outbox), 0)
 
