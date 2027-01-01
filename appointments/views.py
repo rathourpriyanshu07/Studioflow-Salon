@@ -1,4 +1,4 @@
-﻿from django.contrib import messages
+﻿
 from django.contrib.auth.decorators import login_required
 from django.shortcuts import redirect, render
 from customers.models import Customer
@@ -22,7 +22,6 @@ def appointment_create(request):
         if request.user.is_authenticated:
             appointment.customer, _ = Customer.objects.get_or_create(user=request.user)
         appointment.save()
-        messages.success(request, "Your appointment request has been received. The salon will contact you to confirm it.")
         return redirect("appointments:received")
     return render(request, "appointments/appointment_form.html", {"form": form})
 

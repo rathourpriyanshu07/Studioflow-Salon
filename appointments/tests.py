@@ -51,6 +51,10 @@ class AppointmentRequestTests(TestCase):
         self.assertIsNone(appointment.customer_id)
         self.assertEqual(appointment.status, Appointment.Status.PENDING)
         self.assertEqual(appointment.contact_email, "visitor@example.com")
+        received = self.client.get(reverse("appointments:received"))
+        self.assertEqual(received.status_code, 200)
+        self.assertContains(received, "breadcam_bg")
+        self.assertContains(received, "Your appointment request has been received")
 
     def test_appointment_history_requires_login(self):
         response = self.client.get(reverse("appointments:list"))
