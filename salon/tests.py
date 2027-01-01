@@ -2,6 +2,7 @@
 from django.core import mail
 from django.test import TestCase, override_settings
 from django.urls import reverse
+from .models import ContactMessage
 
 
 @override_settings(EMAIL_BACKEND="django.core.mail.backends.locmem.EmailBackend")
@@ -71,6 +72,7 @@ class PublicWebsiteTests(TestCase):
         self.assertNotContains(response, 'value="None"')
         self.assertContains(response, "Enter a valid email address")
         self.assertEqual(len(mail.outbox), 0)
+        self.assertEqual(ContactMessage.objects.count(), 0)
 
     def test_contact_sends_valid_message(self):
         response = self.client.post(reverse("contact"), {
@@ -79,6 +81,9 @@ class PublicWebsiteTests(TestCase):
         self.assertRedirects(response, reverse("contact"))
         self.assertEqual(len(mail.outbox), 1)
         self.assertEqual(mail.outbox[0].reply_to, ["visitor@example.com"])
+        saved_message = ContactMessage.objects.get(email="visitor@example.com")
+        self.assertEqual(saved_message.subject, "Question")
+        self.assertEqual(saved_message.message, "Hello StudioFlow")
 
     def test_service_and_staff_details_are_reachable(self):
         services = self.client.get(reverse("services:list"))

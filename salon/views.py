@@ -7,6 +7,7 @@ from django.shortcuts import redirect, render
 from django.views.decorators.http import require_http_methods
 from services.models import Service
 from .forms import ContactForm
+from .models import ContactMessage
 
 
 def home(request):
@@ -32,6 +33,7 @@ def contact(request):
     form = ContactForm(request.POST or None)
     if request.method == "POST" and form.is_valid():
         data = form.cleaned_data
+        ContactMessage.objects.create(**data)
         EmailMessage(
             subject=f"Salon contact: {data['subject']}",
             body=f"From: {data['name']} <{data['email']}>\n\n{data['message']}",
@@ -51,3 +53,4 @@ def register(request):
         login(request, user)
         return redirect("home")
     return render(request, "salon/signup.html", {"form": form})
+
