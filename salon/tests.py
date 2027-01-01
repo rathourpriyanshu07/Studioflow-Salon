@@ -1,0 +1,44 @@
+﻿from django.core import mail
+from django.test import TestCase, override_settings
+from django.urls import reverse
+
+
+@override_settings(EMAIL_BACKEND="django.core.mail.backends.locmem.EmailBackend")
+class PublicWebsiteTests(TestCase):
+    def test_public_pages_render_from_shared_layout(self):
+        pages = ["home", "about", "service", "staff", "contact"]
+        for page_name in pages:
+            with self.subTest(page=page_name):
+                response = self.client.get(reverse(page_name))
+                self.assertEqual(response.status_code, 200)
+                self.assertContains(response, "<header", html=False)
+                self.assertContains(response, "StudioFlow")
+                self.assertContains(response, 'name="viewport"', html=False)
+                self.assertContains(response, "@media (max-width:760px)", html=False)
+
+    def test_contact_rejects_invalid_email(self):
+        response = self.client.post(reverse("contact"), {
+            "name": "Visitor", "email": "not-an-email", "subject": "Question", "message": "Hello",
+        })
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, "Enter a valid email address")
+        self.assertEqual(len(mail.outbox), 0)
+
+    def test_contact_sends_valid_message(self):
+        response = self.client.post(reverse("contact"), {
+            "name": "Visitor", "email": "visitor@example.com", "subject": "Question", "message": "Hello StudioFlow",
+        })
+        self.assertRedirects(response, reverse("contact"))
+        self.assertEqual(len(mail.outbox), 1)
+        self.assertEqual(mail.outbox[0].reply_to, ["visitor@example.com"])
+
+    def test_service_and_staff_details_are_reachable(self):
+        services = self.client.get(reverse("services:list"))
+        self.assertEqual(services.status_code, 200)
+        service = services.context["services"].first()
+        self.assertIsNotNone(service)
+        self.assertEqual(self.client.get(reverse("services:detail", args=[service.pk])).status_code, 200)
+        members = self.client.get(reverse("staff:list"))
+        member = members.context["members"].first()
+        self.assertIsNotNone(member)
+        self.assertEqual(self.client.get(reverse("staff:detail", args=[member.pk])).status_code, 200)

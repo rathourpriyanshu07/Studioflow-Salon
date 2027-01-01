@@ -1,0 +1,8 @@
+﻿{% extends "base.html" %}
+{% block title %}Request an appointment | StudioFlow{% endblock %}
+{% block content %}
+<section class="section"><div class="content-width"><span class="eyebrow">Plan your visit</span><h1>Request an appointment</h1><p class="section-intro">Send us your preferred service and time. We will contact you to confirm the appointment.</p>
+{% if not form.fields.service.queryset.exists %}<p>There are no active services available yet. Please contact <a href="mailto:studioflow@gmail.com">the salon</a>.</p>{% else %}
+<form method="post" class="contact-form" style="max-width:700px;margin-top:28px">{% csrf_token %}{% for field in form %}<div class="form-row">{{ field.label_tag }}{{ field }}{% if field.help_text %}<small>{{ field.help_text }}</small>{% endif %}{% for error in field.errors %}<p class="text-danger">{{ error }}</p>{% endfor %}</div>{% endfor %}<button class="button-link" type="submit">Send appointment request</button></form>
+{% endif %}</div></section>
+{% endblock %}

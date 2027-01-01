@@ -1,0 +1,4 @@
+﻿{% extends "base.html" %}
+{% block title %}My appointments | StudioFlow{% endblock %}
+{% block content %}<section class="section"><div class="content-width"><h1>My appointments</h1><p><a class="button-link" href="{% url 'appointments:create' %}">Request an appointment</a></p>
+{% for appointment in appointments %}<article class="info-card" style="margin:18px 0"><h2 class="h5">{{ appointment.service.name }}</h2><p>{{ appointment.starts_at }} · {{ appointment.get_status_display }}</p>{% if appointment.staff_member %}<p>With {{ appointment.staff_member.name }}</p>{% endif %}</article>{% empty %}<p>You do not have any appointments yet.</p>{% endfor %}</div></section>{% endblock %}

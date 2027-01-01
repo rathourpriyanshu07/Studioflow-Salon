@@ -1,0 +1,15 @@
+﻿{% extends "base.html" %}
+{% block title %}Salon services | StudioFlow{% endblock %}
+{% block content %}
+<section class="container py-5">
+  <h1>Salon services</h1>
+  {% for service in services %}
+    <article class="card my-3"><div class="card-body">
+      <h2 class="h4"><a href="{% url 'services:detail' service.pk %}">{{ service.name }}</a></h2>
+      <p>{{ service.description|default:"Ask us for details about this service." }}</p>
+      <p>{{ service.duration_minutes }} minutes · ₹{{ service.price }}</p>
+      <a class="btn btn-primary" href="{% url 'appointments:create' %}">Book an appointment</a>
+    </div></article>
+  {% empty %}<p>Services are being added. Please check back soon.</p>{% endfor %}
+</section>
+{% endblock %}

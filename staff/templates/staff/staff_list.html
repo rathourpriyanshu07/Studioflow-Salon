@@ -1,0 +1,8 @@
+﻿{% extends "base.html" %}
+{% load static %}
+{% block title %}Our team | StudioFlow{% endblock %}
+{% block content %}
+<section class="section"><div class="content-width"><span class="eyebrow">The StudioFlow team</span><h1>Professional care, friendly people</h1><p class="section-intro">Meet our skilled salon team, dedicated to precision haircuts, stylish beard trims and professional grooming.</p><div class="card-grid">
+{% for member in members %}<article class="info-card">{% if member.photo %}<img src="{% static member.photo %}" alt="{{ member.name }}">{% endif %}<h2 class="h4"><a href="{% url 'staff:detail' member.pk %}">{{ member.name }}</a></h2><p>{{ member.role }}</p><p>{{ member.bio|truncatewords:22 }}</p><a href="{% url 'staff:detail' member.pk %}">Meet {{ member.name }} →</a></article>{% empty %}<article class="info-card"><img src="{% static 'img/team/1.png' %}" alt="StudioFlow barber"><h2 class="h4">Jhon Smith</h2><p>Junior Barber</p></article><article class="info-card"><img src="{% static 'img/team/2.png' %}" alt="StudioFlow barber"><h2 class="h4">Jems Smith</h2><p>Junior Barber</p></article><article class="info-card"><img src="{% static 'img/team/3.png' %}" alt="StudioFlow barber"><h2 class="h4">Thomas J Watson</h2><p>Junior Barber</p></article>{% endfor %}
+</div><p style="margin-top:24px"><a class="button-link" href="{% url 'appointments:create' %}">Request an appointment</a></p></div></section>
+{% endblock %}

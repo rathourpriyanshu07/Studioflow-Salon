@@ -1,30 +1,41 @@
-from django.conf import settings
+﻿from django.conf import settings
+from django.contrib import messages
 from django.contrib.auth import login
 from django.contrib.auth.forms import UserCreationForm
-from django.contrib import messages
-from django.core.mail import send_mail
+from django.core.mail import EmailMessage
 from django.shortcuts import redirect, render
 from django.views.decorators.http import require_http_methods
+from services.models import Service
+from .forms import ContactForm
+
 
 def home(request):
-    return render(request, "salon/index.html")
+    services = Service.objects.filter(is_active=True)[:3]
+    return render(request, "salon/index.html", {"services": services})
+
 
 def page(request, page_name):
-    return render(request, f"salon/{page_name}.html")
+    context = {}
+    if page_name == "service":
+        context["services"] = Service.objects.filter(is_active=True)
+    return render(request, f"salon/{page_name}.html", context)
+
 
 @require_http_methods(["GET", "POST"])
 def contact(request):
-    if request.method == "POST":
-        name = request.POST.get("name", "").strip()
-        email = request.POST.get("email", "").strip()
-        subject = request.POST.get("subject", "").strip()
-        body = request.POST.get("message", "").strip()
-        if name and email and subject and body:
-            send_mail(f"Salon contact: {subject}", f"From: {name} <{email}>\n\n{body}", settings.DEFAULT_FROM_EMAIL, [settings.CONTACT_EMAIL], reply_to=[email], fail_silently=False)
-            messages.success(request, "Thanks! Your message has been sent.")
-            return redirect("contact")
-        messages.error(request, "Please fill in every field.")
-    return render(request, "salon/contact.html")
+    form = ContactForm(request.POST or None)
+    if request.method == "POST" and form.is_valid():
+        data = form.cleaned_data
+        EmailMessage(
+            subject=f"Salon contact: {data['subject']}",
+            body=f"From: {data['name']} <{data['email']}>\n\n{data['message']}",
+            from_email=settings.DEFAULT_FROM_EMAIL,
+            to=[settings.CONTACT_EMAIL],
+            reply_to=[data["email"]],
+        ).send(fail_silently=False)
+        messages.success(request, "Thanks! Your message has been sent.")
+        return redirect("contact")
+    return render(request, "salon/contact.html", {"form": form})
 
 
 def register(request):
@@ -33,5 +44,4 @@ def register(request):
         user = form.save()
         login(request, user)
         return redirect("home")
-
     return render(request, "salon/signup.html", {"form": form})
