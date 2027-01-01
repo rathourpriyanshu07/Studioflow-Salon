@@ -18,8 +18,8 @@ class PublicWebsiteTests(TestCase):
                 self.assertContains(response, "/static/css/style.css")
         self.assertContains(self.client.get(reverse("home")), "slider_active")
 
-    def test_service_and_staff_pages_have_no_duplicate_contact_appointment_section(self):
-        for page_name in ("service", "staff"):
+    def test_information_pages_have_no_duplicate_contact_appointment_section(self):
+        for page_name in ("service", "staff", "about"):
             with self.subTest(page=page_name):
                 response = self.client.get(reverse(page_name))
                 self.assertEqual(response.status_code, 200)
