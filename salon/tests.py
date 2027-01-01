@@ -39,6 +39,11 @@ class PublicWebsiteTests(TestCase):
         response = self.client.get(reverse("service"))
         self.assertEqual(response.status_code, 200)
         self.assertNotContains(response, "View service details")
+    def test_login_page_links_to_django_admin_login(self):
+        response = self.client.get(reverse("login"))
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, reverse("admin:login"))
+        self.assertContains(response, "Admin login")
     def test_guest_navigation_offers_login_and_registration(self):
         response = self.client.get(reverse("home"))
         self.assertContains(response, reverse("login"))
