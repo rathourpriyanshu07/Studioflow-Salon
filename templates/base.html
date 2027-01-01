@@ -64,11 +64,9 @@
                                                 <li><a class="active" href="/">home</a></li>
                                                 <li><a href="/service/">service</a></li>
                                                 <li><a href="/staff/">Staff</a></li>
-                                                <li><a href="/login/">Account <i class="ti-angle-down"></i></a>
+                                                <li><a href="{% if user.is_authenticated %}{% url 'customers:profile' %}{% else %}{% url 'login' %}{% endif %}">Account <i class="ti-angle-down"></i></a>
                                                     <ul class="submenu">
-                                                        <li><a href="/login/">Login</a></li>
-                                                        <li><a href="/register/">Sign Up</a></li>
-                                                        {% if user.is_authenticated %}<li><a href="{% url 'appointments:list' %}">My appointments</a></li><li><form method="post" action="{% url 'accounts:logout' %}">{% csrf_token %}<button type="submit" class="nav-link">Log out</button></form></li>{% endif %}
+                                                        {% if user.is_authenticated %}<li><a href="{% url 'customers:profile' %}">My account</a></li><li><a href="{% url 'appointments:list' %}">My appointments</a></li><li><form method="post" action="{% url 'accounts:logout' %}">{% csrf_token %}<button type="submit" class="nav-link">Log out</button></form></li>{% else %}<li><a href="{% url 'login' %}">Login</a></li><li><a href="{% url 'register' %}">Sign Up</a></li>{% endif %}
                                                     </ul>
                                                 </li>
                                                 <li><a href="/about/">About</a></li>

@@ -50,6 +50,9 @@ class PublicWebsiteTests(TestCase):
         response = self.client.get(reverse("home"))
         self.assertContains(response, reverse("appointments:list"))
         self.assertContains(response, reverse("accounts:logout"))
+        self.assertContains(response, reverse("customers:profile"))
+        self.assertNotContains(response, reverse("login"))
+        self.assertNotContains(response, reverse("register"))
         logout_response = self.client.post(reverse("accounts:logout"))
         self.assertRedirects(logout_response, reverse("home"))
 
