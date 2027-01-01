@@ -1,4 +1,5 @@
-﻿from django.core import mail
+﻿from django.contrib.auth import get_user_model
+from django.core import mail
 from django.test import TestCase, override_settings
 from django.urls import reverse
 
@@ -15,6 +16,20 @@ class PublicWebsiteTests(TestCase):
                 self.assertContains(response, "StudioFlow")
                 self.assertContains(response, 'name="viewport"', html=False)
                 self.assertContains(response, "@media (max-width:760px)", html=False)
+
+    def test_guest_navigation_offers_login_and_registration(self):
+        response = self.client.get(reverse("home"))
+        self.assertContains(response, reverse("accounts:login"))
+        self.assertContains(response, reverse("accounts:register"))
+
+    def test_signed_in_navigation_offers_account_and_logout(self):
+        user = get_user_model().objects.create_user(username="nav-user", password="safe-test-password")
+        self.client.force_login(user)
+        response = self.client.get(reverse("home"))
+        self.assertContains(response, reverse("customers:profile"))
+        self.assertContains(response, reverse("accounts:logout"))
+        logout_response = self.client.post(reverse("accounts:logout"))
+        self.assertRedirects(logout_response, reverse("home"))
 
     def test_contact_rejects_invalid_email(self):
         response = self.client.post(reverse("contact"), {

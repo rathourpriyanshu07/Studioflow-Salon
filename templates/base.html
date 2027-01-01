@@ -20,6 +20,8 @@
     .primary-nav { display:flex; align-items:center; flex-wrap:wrap; gap:22px; }
     .primary-nav a { color:var(--ink); text-decoration:none; font-weight:600; }
     .primary-nav a:hover,.primary-nav a[aria-current="page"] { color:var(--accent); }
+    .nav-action { border:0; background:none; padding:0; color:var(--ink); font:inherit; font-weight:600; cursor:pointer; }
+    .nav-action:hover { color:var(--accent); }
     .menu-toggle { display:none; }
     .mobile-menu { display:none; }
     .page-wrap { min-height:55vh; }
@@ -77,12 +79,14 @@
         <a href="{% url 'home' %}">Home</a><a href="{% url 'about' %}">About</a>
         <a href="{% url 'services:list' %}">Services</a><a href="{% url 'staff:list' %}">Our staff</a>
         <a href="{% url 'contact' %}">Contact</a><a class="button-link" href="{% url 'appointments:create' %}">Request an appointment</a>
+        {% if user.is_authenticated %}<a href="{% url 'customers:profile' %}">My account</a><a href="{% url 'appointments:list' %}">My appointments</a><form method="post" action="{% url 'accounts:logout' %}">{% csrf_token %}<button class="nav-action" type="submit">Log out</button></form>{% else %}<a href="{% url 'accounts:login' %}">Login</a><a href="{% url 'accounts:register' %}">Register</a>{% endif %}
       </nav>
     </details>
     <nav class="primary-nav desktop-nav" aria-label="Main navigation">
       <a href="{% url 'home' %}">Home</a><a href="{% url 'about' %}">About</a>
       <a href="{% url 'services:list' %}">Services</a><a href="{% url 'staff:list' %}">Our staff</a>
       <a href="{% url 'contact' %}">Contact</a><a class="button-link" href="{% url 'appointments:create' %}">Book a visit</a>
+      {% if user.is_authenticated %}<a href="{% url 'customers:profile' %}">My account</a><a href="{% url 'appointments:list' %}">My appointments</a><form method="post" action="{% url 'accounts:logout' %}">{% csrf_token %}<button class="nav-action" type="submit">Log out</button></form>{% else %}<a href="{% url 'accounts:login' %}">Login</a><a href="{% url 'accounts:register' %}">Register</a>{% endif %}
     </nav>
   </div>
 </header>
